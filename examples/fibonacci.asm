@@ -11,7 +11,7 @@
 #bank code
 
     MOVL r2, 1      ; r2 = F(1)
-    MOVH r3, 0x01   ; r3 = 0x0100 (initial memory address)
+    MOVH r3, 0x10   ; r3 = 0x1000 (initial memory address)
     MOVL r4, 0xff   ; r4 = 0x00ff (maximum value)
 
     INC r3          ; increment memory pointer

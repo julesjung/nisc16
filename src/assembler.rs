@@ -3,17 +3,11 @@ use customasm::{asm, diagn, util};
 use std::fs;
 
 const STD_FILES: &[(&str, &str)] = &[
-    (
-        "<std>/architecture.asm",
-        include_str!("../arch/architecture.asm"),
-    ),
-    ("<std>/banks.asm", include_str!("../arch/banks.asm")),
-    (
-        "<std>/instructions.asm",
-        include_str!("../arch/instructions.asm"),
-    ),
-    ("<std>/macros.asm", include_str!("../arch/macros.asm")),
-    ("<std>/types.asm", include_str!("../arch/types.asm")),
+    ("<std>/architecture.asm", include_str!("architecture.asm")),
+    ("<std>/banks.asm", include_str!("banks.asm")),
+    ("<std>/instructions.asm", include_str!("instructions.asm")),
+    ("<std>/macros.asm", include_str!("macros.asm")),
+    ("<std>/types.asm", include_str!("types.asm")),
 ];
 
 pub fn assemble_to_binary(input: &str) -> Result<Vec<u8>> {
