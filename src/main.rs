@@ -1,7 +1,7 @@
 use anyhow::Result;
 use clap::Parser;
 
-use risc16::assembler::assemble_to_file;
+use nisc16::assembler::assemble_to_file;
 
 #[derive(Parser)]
 #[command(version)]

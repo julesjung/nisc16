@@ -1,9 +1,9 @@
-# RISC16
+# NISC-16
 
 [![GitHub License](https://img.shields.io/github/license/julesjung/risc16)](https://github.com/julesjung/risc16/blob/main/LICENSE.txt)
 [![GitHub Release](https://img.shields.io/github/v/release/julesjung/risc16?include_prereleases)](https://github.com/julesjung/risc16/releases)
 
-RISC16 is a custom **16-bit RISC CPU architecture** featuring a Rust-based emulator and assembler support via [customasm](https://github.com/hlorenzi/customasm).
+NISC-16 is a custom **16-bit RISC CPU architecture** featuring a Rust-based assembler via [customasm](https://github.com/hlorenzi/customasm).
 It implements arithmetic, logic, branching, and memory instructions, with 8 general-purpose registers (r0-r7).
 This project provides a simple platform for experimenting with ISA design and emulator development.
 
@@ -14,9 +14,6 @@ This project provides a simple platform for experimenting with ISA design and em
 - **Flags**: `CARRY`, `OVERFLOW`, `ZERO`, `SIGNED`
 - **Control flow**: conditional branches and jumps with signed offsets
 - **Memory access**: 8-bit and 16-bit load/store instructions
-- **Tools**:
-    - Emulator written in Rust with a simple CLI
-    - Assembler made with [customasm](https://github.com/hlorenzi/customasm)
 
 ## Installation
 
@@ -73,7 +70,7 @@ end:
 Then, run the program with:
 
 ```sh
-risc16 emulate fibonacci.asm --show-memory --memory-format dec
+nisc16 emulate fibonacci.asm --show-memory --memory-format dec
 ```
 
 More programs can be found in the `examples/` directory.
@@ -83,7 +80,7 @@ More programs can be found in the `examples/` directory.
 To see all available commands:
 
 ```sh
-risc16 help
+nisc16 help
 ```
 
 ## License

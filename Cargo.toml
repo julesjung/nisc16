@@ -1,5 +1,5 @@
 [package]
-name = "risc16"
+name = "nisc16"
 version = "1.0.0-alpha.2"
 edition = "2024"
 
