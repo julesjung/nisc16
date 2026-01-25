@@ -1,0 +1,9 @@
+[package]
+name = "assembler"
+version = "1.0.0-alpha.2"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.99"
+clap = { version = "4.5.46", features = ["derive"] }
+customasm = "0.13.11"

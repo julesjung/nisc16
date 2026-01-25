@@ -11,6 +11,8 @@ module regfile(
 
 reg [15:0] regs [0:7];
 
+assign regs[1] = 16'hFFFF;
+
 always @(posedge clk) begin
     if (we && waddr != 3'h0) regs[waddr] <= wdata;
 end
