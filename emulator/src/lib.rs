@@ -1,41 +1,20 @@
-#[repr(C)]
-struct Vsim_top {
-    _private: [u8; 0],
-}
+mod emulator;
+mod ffi;
 
-unsafe extern "C" {
-    fn sim_new() -> *mut Vsim_top;
-    fn sim_tick(sim: *mut Vsim_top);
-    fn sim_get_registers(sim: *mut Vsim_top) -> u16;
-    fn sim_destroy(sim: *mut Vsim_top);
-}
+use std::{fs, io};
 
-pub struct Emulator {
-    sim: *mut Vsim_top,
-}
+use emulator::Emulator;
 
-impl Emulator {
-    pub fn new() -> Self {
-        Self {
-            sim: unsafe { sim_new() },
-        }
-    }
+pub fn emulate(input_path: &str) -> io::Result<()> {
+    let mut emulator = Emulator::new();
 
-    pub fn tick(&mut self) {
-        unsafe {
-            sim_tick(self.sim);
-        }
-    }
+    let data = fs::read(input_path)?;
 
-    pub fn get_registers(&self) -> u16 {
-        unsafe { sim_get_registers(self.sim) }
-    }
-}
+    emulator.load_memory(data);
 
-impl Drop for Emulator {
-    fn drop(&mut self) {
-        unsafe {
-            sim_destroy(self.sim);
-        }
-    }
+    emulator.tick();
+
+    println!("{:?}", emulator.get_registers());
+
+    Ok(())
 }

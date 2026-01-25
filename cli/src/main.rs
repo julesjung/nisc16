@@ -1,28 +1,29 @@
 use anyhow::Result;
-use clap::Parser;
+use clap::{Parser, Subcommand};
 
 use assembler::assemble_to_file;
-use emulator::Emulator;
+use emulator::emulate;
 
 #[derive(Parser)]
 #[command(version)]
-struct Args {
-    input: String,
-    output: String,
+struct Cli {
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    Asm { input: String, output: String },
+    Emu { input: String },
 }
 
 fn main() -> Result<()> {
-    let cli = Args::parse();
+    let cli = Cli::parse();
 
-    //assemble_to_file(cli.input, cli.output)?;
-
-    let mut emulator = Emulator::new();
-
-    emulator.tick();
-
-    let register = emulator.get_registers();
-
-    println!("{}", register);
+    match cli.command {
+        Command::Asm { input, output } => assemble_to_file(input, output)?,
+        Command::Emu { input } => emulate(input.as_str())?,
+    }
 
     Ok(())
 }
