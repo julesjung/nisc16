@@ -27,6 +27,10 @@ extern "C" {
         return sim->rootp->top__DOT__regfile_inst__DOT__regs.m_storage;
     }
 
+    bool is_finished(Vtop* sim) {
+        return sim->contextp()->gotFinish();
+    }
+
     void sim_destroy(Vtop* sim) {
         delete sim;
     }

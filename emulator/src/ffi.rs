@@ -1,12 +1,13 @@
 #[repr(C)]
-pub struct VTop {
+pub struct Vtop {
     _private: [u8; 0],
 }
 
 unsafe extern "C" {
-    pub fn sim_new() -> *mut VTop;
-    pub fn load_memory(sim: *mut VTop, data: *const u8, len: usize);
-    pub fn tick(sim: *mut VTop);
-    pub fn get_registers(sim: *mut VTop) -> *mut u16;
-    pub fn sim_destroy(sim: *mut VTop);
+    pub fn sim_new() -> *mut Vtop;
+    pub fn load_memory(sim: *mut Vtop, data: *const u8, len: usize);
+    pub fn tick(sim: *mut Vtop);
+    pub fn get_registers(sim: *mut Vtop) -> *mut u16;
+    pub fn is_finished(sim: *mut Vtop) -> bool;
+    pub fn sim_destroy(sim: *mut Vtop);
 }

@@ -2,7 +2,7 @@ use crate::ffi;
 
 #[derive(Debug)]
 pub struct Emulator {
-    sim: *mut ffi::VTop,
+    sim: *mut ffi::Vtop,
 }
 
 impl Emulator {
@@ -32,6 +32,12 @@ impl Emulator {
                 registers.push(*ptr.offset(index));
             }
             registers
+        }
+    }
+
+    pub fn is_finished(&self) -> bool {
+        unsafe {
+            ffi::is_finished(self.sim)
         }
     }
 }

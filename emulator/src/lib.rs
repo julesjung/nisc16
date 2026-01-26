@@ -12,7 +12,9 @@ pub fn emulate(input_path: &str) -> io::Result<()> {
 
     emulator.load_memory(data);
 
-    emulator.tick();
+    while !emulator.is_finished() {
+        emulator.tick();
+    }
 
     println!("{:?}", emulator.get_registers());
 
