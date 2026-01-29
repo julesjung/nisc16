@@ -1,9 +1,9 @@
-module alu(opcode, a, b, result);
-
-input wire [2:0] opcode;
-input wire [15:0] a;
-input wire [15:0] b;
-output reg [15:0] result;
+module alu(
+    input wire [2:0] opcode,
+    input wire [15:0] a,
+    input wire [15:0] b,
+    output reg [15:0] result
+);
 
 always @(*) begin
     case (opcode)

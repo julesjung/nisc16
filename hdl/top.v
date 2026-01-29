@@ -40,14 +40,18 @@ alu alu_inst(
 );
 
 reg [15:0] pc;
-reg [15:0] instruction;
+wire [15:0] instruction = {
+    memory_inst.ram[pc + 1],
+    memory_inst.ram[pc]
+};
 
 always @(posedge clk) begin
     pc <= pc + 2;
-    instruction[15:8] <= memory_inst.ram[pc];
-    instruction[7:0] <= memory_inst.ram[pc + 1];
-    $display("pc=0x%4h instruction=0x%4h", pc, instruction);
-    if (instruction == 16'h00F0) $finish(0);
 end
+
+instruction_decoder instruction_decoder_inst(
+    .clk(clk),
+    .instruction(instruction)
+);
 
 endmodule

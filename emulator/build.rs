@@ -20,6 +20,7 @@ fn main() {
             "../hdl/memory.v",
             "../hdl/regfile.v",
             "../hdl/alu.v",
+            "../hdl/instruction_decoder.v",
             "-Mdir",
             out_dir.to_str().unwrap(),
             "--public-flat-rw",
