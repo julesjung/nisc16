@@ -1,10 +1,9 @@
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
+#include "verilated.h"
 #include "Vtop.h"
 #include "Vtop___024root.h"
-#include "verilated.h"
-#include "verilated_vpi.h"
-#include <iostream>
 
 extern "C" {
     Vtop* sim_new() {

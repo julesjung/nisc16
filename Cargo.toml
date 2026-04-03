@@ -1,6 +1,3 @@
 [workspace]
-members = [
-    "assembler", "cli",
-    "emulator"
-]
+members = ["assembler", "cli", "emulator"]
 resolver = "3"
