@@ -15,7 +15,7 @@ always @(posedge clk) begin
     if (we && waddr != 3'h0) regs[waddr] <= wdata;
 end
 
-assign rdata1 = (raddr1 == 0) ? 16'h0000 : (we && waddr == raddr1) ? wdata : regs[raddr1];
-assign rdata2 = (raddr2 == 0) ? 16'h0000 : (we && waddr == raddr2) ? wdata : regs[raddr2];
+assign rdata1 = (raddr1 == 0) ? 16'h0000 : regs[raddr1];
+assign rdata2 = (raddr2 == 0) ? 16'h0000 : regs[raddr2];
 
 endmodule

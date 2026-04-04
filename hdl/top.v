@@ -2,9 +2,41 @@ module top(
     input wire clk
 );
 
+reg [15:0] pc;
+wire [15:0] pc_next = (jump | (branch && zero_flag)) ? pc + decoder_immediate : pc + 2;
+
+wire [15:0] instruction = {
+    memory_inst.ram[pc + 1],
+    memory_inst.ram[pc]
+};
+
+wire branch, jump;
+
 wire mem_we;
 wire [15:0] mem_addr;
 wire [7:0] mem_din, mem_dout;
+
+wire update_flags;
+reg zero_flag;
+
+wire alu_we, alu_mode;
+wire [2:0] alu_opcode;
+wire [15:0] alu_a = reg_rdata1;
+wire [15:0] alu_b = (alu_mode == 0) ? reg_rdata2 : decoder_immediate;
+wire [15:0] alu_result;
+
+wire reg_we;
+wire [2:0] reg_waddr, reg_raddr1, reg_raddr2;
+wire [15:0] reg_rdata1, reg_rdata2;
+wire [15:0] reg_wdata = alu_we ? alu_result : decoder_immediate;
+
+wire [15:0] decoder_immediate;
+
+always @(posedge clk) begin
+    if (update_flags) zero_flag = alu_result == 0;
+
+    pc <= pc_next;
+end
 
 memory memory_inst(
     .clk(clk),
@@ -13,10 +45,6 @@ memory memory_inst(
     .din(mem_din),
     .dout(mem_dout)
 );
-
-wire reg_we;
-wire [2:0] reg_waddr, reg_raddr1, reg_raddr2;
-wire [15:0] reg_wdata, reg_rdata1, reg_rdata2;
 
 regfile regfile_inst(
     .clk(clk),
@@ -29,29 +57,27 @@ regfile regfile_inst(
     .rdata2(reg_rdata2)
 );
 
-wire [2:0] alu_opcode;
-wire [15:0] a, b, result;
-
 alu alu_inst(
     .opcode(alu_opcode),
-    .a(a),
-    .b(b),
-    .result(result)
+    .a(alu_a),
+    .b(alu_b),
+    .result(alu_result)
 );
-
-reg [15:0] pc;
-wire [15:0] instruction = {
-    memory_inst.ram[pc + 1],
-    memory_inst.ram[pc]
-};
-
-always @(posedge clk) begin
-    pc <= pc + 2;
-end
 
 instruction_decoder instruction_decoder_inst(
     .clk(clk),
-    .instruction(instruction)
+    .instruction(instruction),
+    .decoder_immediate(decoder_immediate),
+    .reg_we(reg_we),
+    .reg_raddr1(reg_raddr1),
+    .reg_raddr2(reg_raddr2),
+    .reg_waddr(reg_waddr),
+    .alu_we(alu_we),
+    .alu_mode(alu_mode),
+    .alu_opcode(alu_opcode),
+    .update_flags(update_flags),
+    .branch(branch),
+    .jump(jump)
 );
 
 endmodule

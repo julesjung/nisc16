@@ -16,7 +16,7 @@ pub fn emulate(input_path: &str) -> io::Result<()> {
         emulator.tick();
     }
 
-    println!("{:?}", emulator.get_registers());
+    println!("{:04x?}", emulator.get_registers());
 
     Ok(())
 }

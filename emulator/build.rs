@@ -18,6 +18,7 @@ fn main() {
             &out_dir,
             "--public-flat-rw",
             "--build",
+            "--quiet",
         ])
         .status()
         .expect("failed to run verilator");
@@ -41,8 +42,8 @@ fn main() {
         .cpp(true)
         .file("cpp/wrapper.cpp")
         .include(&out_dir)
-        .include(format!("{}/include", verilator_root))
-        .include(format!("{}/include/vltstd", verilator_root))
+        .flag(format!("-isystem{}/include", verilator_root))
+        .flag(format!("-isystem{}/include/vltstd", verilator_root))
         .compile("wrapper");
 
     println!("cargo:rustc-link-search=native={}", &out_dir);
