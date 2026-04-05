@@ -10,7 +10,7 @@
 
     MOVL r1, 0      ; r1 = F(0)
     MOVL r2, 1      ; r2 = F(1)
-    MOVL r4, 7      ; r4 = 7 (8th term)
+    MOVL r4, 24     ; r4 = 24 (25th term)
 
 loop:
     CMP r4, r0

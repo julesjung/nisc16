@@ -1,7 +1,7 @@
 # NISC-16
 
-[![GitHub License](https://img.shields.io/github/license/julesjung/risc16)](https://github.com/julesjung/risc16/blob/main/LICENSE.txt)
-[![GitHub Release](https://img.shields.io/github/v/release/julesjung/risc16?include_prereleases)](https://github.com/julesjung/risc16/releases)
+[![GitHub License](https://img.shields.io/github/license/julesjung/nisc16)](https://github.com/julesjung/nisc16/blob/main/LICENSE.txt)
+[![GitHub Release](https://img.shields.io/github/v/release/julesjung/nisc16?include_prereleases)](https://github.com/julesjung/nisc16/releases)
 
 NISC-16 is a custom **16-bit RISC CPU architecture** featuring a Rust-based assembler via [customasm](https://github.com/hlorenzi/customasm).
 It implements arithmetic, logic, branching, and memory instructions, with 8 general-purpose registers (r0-r7).
@@ -22,58 +22,12 @@ This project provides a simple platform for experimenting with ISA design and em
 Make sure that you have Rust installed on your system. Then, run:
 
 ```sh
-cargo install risc16 --git https://github.com/julesjung/risc16.git
+cargo install nisc16 --git https://github.com/julesjung/nisc16.git
 ```
-
-### From pre-built binaries
-
-Open the latest release from [the releases page](https://github.com/julesjung/risc16/releases) and download the binary corresponding to your operating system and architecture.
 
 ## Example
 
-Create a file named `fibonacci.asm` and put this code in it:
-
-```asm
-; This program calculates the Fibonacci sequence using a loop.
-; It stores each value in memory at an increasing address.
-;
-; Registers usage:
-; - r1: last number
-; - r2: current number
-; - r3: memory pointer
-; - r4: maximum value
-; - r5: next number
-
-#bank code
-
-    MOVL r2, 1      ; r2 = F(1)
-    MOVH r3, 0x01   ; r3 = 0x0100 (initial memory address)
-    MOVL r4, 0xff   ; r4 = 0x00ff (maximum value)
-
-    INC r3          ; increment memory pointer
-    STL r2, [r3]    ; store F(1) in memory
-    
-loop:
-    ADD r5, r1, r2  ; r5 = r1 + r2
-    CMP r4, r5      ; check if next number is within range
-    BS end          ; if not, jump to the end of the program
-    MOV r1, r2      ; r1 = r2
-    MOV r2, r5      ; r2 = r5
-    INC r3          ; increment memory pointer
-    STL r2, [r3]    ; store next number in memory
-    JMP loop        ; loop again
-
-end:
-    HLT             ; halt the program
-```
-
-Then, run the program with:
-
-```sh
-nisc16 emulate fibonacci.asm --show-memory --memory-format dec
-```
-
-More programs can be found in the `examples/` directory.
+Some program examples can be found in the `examples/` directory.
 
 ## Usage
 

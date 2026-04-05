@@ -34,6 +34,10 @@ extern "C" {
         return sim->top->rootp->top__DOT__regfile_inst__DOT__regs.m_storage;
     }
 
+    uint8_t* get_video_memory(Sim* sim) {
+        return sim->top->rootp->top__DOT__memory_inst__DOT__ram.m_storage + 0x8000;
+    }
+
     bool is_finished(Sim* sim) {
         return sim->context->gotFinish();
     }
