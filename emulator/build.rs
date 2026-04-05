@@ -1,17 +1,10 @@
-use std::{env, path::PathBuf, process::Command};
+use std::{env, process::Command};
 
 fn main() {
-    let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
-
     println!("cargo:rerun-if-changed=../hdl");
     println!("cargo:rerun-if-changed=cpp/wrapper.cpp");
 
-    let verilator_root = Command::new("verilator")
-        .arg("-V")
-        .output()
-        .expect("Failed to run verilator");
-
-    let stdout = String::from_utf8(verilator_root.stdout).unwrap();
+    let out_dir = env::var("OUT_DIR").unwrap();
 
     let status = Command::new("verilator")
         .args([
@@ -22,56 +15,42 @@ fn main() {
             "../hdl/alu.v",
             "../hdl/instruction_decoder.v",
             "-Mdir",
-            out_dir.to_str().unwrap(),
+            &out_dir,
             "--public-flat-rw",
+            "--build",
+            "--quiet",
         ])
         .status()
         .expect("failed to run verilator");
 
     assert!(status.success());
 
-    let verilator_root = PathBuf::from(
-        stdout
-            .lines()
-            .find(|l| l.contains("VERILATOR_ROOT"))
-            .and_then(|l| l.split_whitespace().last())
-            .expect("Could not find VERILATOR_ROOT"),
-    );
+    let output = Command::new("verilator")
+        .arg("-V")
+        .output()
+        .expect("Failed to run verilator");
 
-    let verilator_include = verilator_root.join("include");
+    let stdout = String::from_utf8(output.stdout).unwrap();
 
-    let verilated_files: Vec<_> = std::fs::read_dir(&out_dir)
-        .unwrap()
-        .filter_map(|file| {
-            let path = file.unwrap().path();
-            if path.extension()? == "cpp" {
-                Some(path)
-            } else {
-                None
-            }
-        })
-        .collect();
+    let verilator_root = stdout
+        .lines()
+        .find(|l| l.contains("VERILATOR_ROOT"))
+        .and_then(|l| l.split_whitespace().last())
+        .expect("Could not find VERILATOR_ROOT");
 
     cc::Build::new()
         .cpp(true)
-        .files(verilated_files)
-        .file(verilator_include.join("verilated.cpp"))
-        .file(verilator_include.join("verilated_threads.cpp"))
-        .include(&out_dir)
-        .include(&verilator_include)
-        .include(verilator_include.join("vltstd"))
-        .warnings(false)
-        .compile("verilated");
-
-    cc::Build::new()
-        .cpp(true)
-        .warnings(true)
         .file("cpp/wrapper.cpp")
-        .flag("-isystem")
-        .flag(&out_dir)
-        .flag("-isystem")
-        .flag(&verilator_include)
-        .flag("-isystem")
-        .flag(verilator_include.join("vltstd"))
+        .include(&out_dir)
+        .flag(format!("-isystem{}/include", verilator_root))
+        .flag(format!("-isystem{}/include/vltstd", verilator_root))
         .compile("wrapper");
+
+    println!("cargo:rustc-link-search=native={}", &out_dir);
+
+    println!("cargo:rustc-link-lib=static=verilated");
+    println!("cargo:rustc-link-lib=static=Vtop");
+    println!("cargo:rustc-link-lib=static=wrapper");
+
+    println!("cargo:rustc-link-lib=dylib=stdc++");
 }

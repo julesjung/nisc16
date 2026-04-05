@@ -1,0 +1,7 @@
+{
+    "languages": {
+        "SystemVerilog": {
+            "language_servers": ["verible"]
+        }
+    }
+}

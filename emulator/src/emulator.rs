@@ -24,6 +24,10 @@ impl Emulator {
         }
     }
 
+    pub fn get_framebuffer(&self) -> &[u8] {
+        unsafe { std::slice::from_raw_parts(ffi::get_video_memory(self.sim), 0x6540) }
+    }
+
     pub fn get_registers(&self) -> Vec<u16> {
         unsafe {
             let mut registers = Vec::new();
@@ -36,9 +40,7 @@ impl Emulator {
     }
 
     pub fn is_finished(&self) -> bool {
-        unsafe {
-            ffi::is_finished(self.sim)
-        }
+        unsafe { ffi::is_finished(self.sim) }
     }
 }
 

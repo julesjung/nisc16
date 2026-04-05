@@ -1,31 +1,25 @@
-; This program calculates the Fibonacci sequence using a loop.
-; It stores each value in memory at an increasing address.
+; This program calculates the nth Fibonacci number.
 ;
 ; Registers usage:
-; - r1: last number
-; - r2: current number
-; - r3: memory pointer
-; - r4: maximum value
-; - r5: next number
+; - r1: F(n)
+; - r2: F(n+1)
+; - r3: F(n+2)
+; - r4: n
 
 #bank code
 
+    MOVL r1, 0      ; r1 = F(0)
     MOVL r2, 1      ; r2 = F(1)
-    MOVH r3, 0x10   ; r3 = 0x1000 (initial memory address)
-    MOVL r4, 0xff   ; r4 = 0x00ff (maximum value)
+    MOVL r4, 24     ; r4 = 24 (25th term)
 
-    INC r3          ; increment memory pointer
-    STL r2, [r3]    ; store F(1) in memory
-    
 loop:
-    ADD r5, r1, r2  ; r5 = r1 + r2
-    CMP r4, r5      ; check if next number is within range
-    BS end          ; if not, jump to the end of the program
-    MOV r1, r2      ; r1 = r2
-    MOV r2, r5      ; r2 = r5
-    INC r3          ; increment memory pointer
-    STL r2, [r3]    ; store next number in memory
-    JMP loop        ; loop again
+    CMP r4, r0
+    BEQ end
+    ADD r3, r1, r2
+    MOV r1, r2
+    MOV r2, r3
+    DEC r4
+    JMP loop
 
 end:
-    HLT             ; halt the program
+    HLT

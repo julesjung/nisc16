@@ -22,10 +22,10 @@
     }
 
     INC {rd: register} => asm {
-        ADDI {rd}, 1
+        ADD {rd}, 1
     }
 
     DEC {rd: register} => asm {
-        SUBI {rd}, 1
+        SUB {rd}, 1
     }
 }
